@@ -1,0 +1,88 @@
+{
+  "tool": "dropoutwatch",
+  "version": "0.1.0",
+  "outcome": "missed_next",
+  "positive": "1",
+  "l2": 1.0,
+  "spec": [
+    {
+      "name": "age",
+      "kind": "numeric",
+      "mean": 29.782222222222224,
+      "sd": 8.4106622513434,
+      "has_missing": false
+    },
+    {
+      "name": "county_type",
+      "kind": "category",
+      "reference": "urban",
+      "levels": [
+        "rural",
+        "frontier"
+      ]
+    },
+    {
+      "name": "miles_to_clinic",
+      "kind": "numeric",
+      "mean": 22.01888888888889,
+      "sd": 19.76297545324165,
+      "has_missing": false
+    },
+    {
+      "name": "has_ride",
+      "kind": "category",
+      "reference": "yes",
+      "levels": [
+        "no",
+        "(missing)"
+      ]
+    },
+    {
+      "name": "insured",
+      "kind": "category",
+      "reference": "yes",
+      "levels": [
+        "no"
+      ]
+    },
+    {
+      "name": "prior_missed",
+      "kind": "numeric",
+      "mean": 0.5983333333333334,
+      "sd": 0.8642900104838781,
+      "has_missing": false
+    }
+  ],
+  "features": [
+    "(intercept)",
+    "age (per 1 SD = 8.41)",
+    "county_type = rural (vs urban)",
+    "county_type = frontier (vs urban)",
+    "miles_to_clinic (per 1 SD = 19.8)",
+    "has_ride = no (vs yes)",
+    "has_ride = (missing) (vs yes)",
+    "insured = no (vs yes)",
+    "prior_missed (per 1 SD = 0.864)"
+  ],
+  "coefficients": [
+    -1.3445348503509449,
+    0.070514715154328,
+    0.02589670785315593,
+    0.2955526857356123,
+    0.26358189007297445,
+    0.6580750140970201,
+    0.6738668507599455,
+    0.5205744036456332,
+    0.419155459468586
+  ],
+  "n_train": 1800,
+  "base_rate": 0.2827777777777778,
+  "holdout": {
+    "n": 600,
+    "outcome_rate": 0.2633333333333333,
+    "mean_predicted": 0.29123515253485915,
+    "auc": 0.7454822727533077,
+    "brier": 0.16706260062947928,
+    "brier_base_rate": 0.194366975308642
+  }
+}
